@@ -342,6 +342,8 @@ def get_connection():
 def load_to_snowflake(conn, tables):
     from snowflake.connector.pandas_tools import write_pandas
 
+import utils.transport
+import utils.session
     database = os.environ.get("SNOWFLAKE_DATABASE")
     schema = os.environ.get("SNOWFLAKE_SCHEMA", "RAW")
     cur = conn.cursor()
